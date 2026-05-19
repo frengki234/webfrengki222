@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gen-Zum | Dimsum Lezat</title>
+
+  <style>
+    :root {
+      --primary: #ff7a00;
+      --text: #5a3e2b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+    }
+
+    body {
+      background:
+        linear-gradient(rgba(255,250,243,0.8), rgba(255,250,243,0.8)),
+        url("https://images.unsplash.com/photo-1563245372-f21724e3856d") no-repeat center/cover;
+      color: var(--text);
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #ff7a00, #ffb347);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .home-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 60px 5%;
+      gap: 30px;
+    }
+
+    .home-text {
+      flex: 1;
+    }
+
+    .home-text h2 {
+      font-size: 36px;
+      color: var(--primary);
+    }
+
+    .home-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .produk-section {
+      padding: 60px 5%;
+      text-align: center;
+    }
+
+    .produk-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #ff7a00;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .home-section {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h1 class="logo">Gen-Zum</h1>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#produk">Produk</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="login-section">
+  <div class="login-box">
+    <h2>Login Dimsum</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</section>
+
+<section id="home" class="home-section">
+  <div class="home-text">
+    <h2>Nikmati Dimsum Lezat</h2>
+    <p>Dimsum gurih dan creamy 🥟</p>
+    <a href="#produk">Pesan Sekarang</a>
+  </div>
+
+  <div class="home-image">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d">
+  </div>
+</section>
+
+<section id="produk" class="produk-section">
+  <h2>Produk Kami</h2>
+
+  <div class="produk-container">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d">
+      <h3>Dimsum Crottt</h3>
+      <p>Saus melimpah yang gurih dan bikin nagih.</p>
+      <span>Rp 15.000</span>
+      <button onclick="orderProduk('Dimsum Crottt')">Order</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+      <h3>Dimsum Original</h3>
+      <p>Rasa gurih autentik.</p>
+      <span>Rp 12.000</span>
+      <button onclick="orderProduk('Dimsum Original')">Order</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246">
+      <h3>Dimsum Mentai</h3>
+      <p>Perpaduan creamy dan gurih.</p>
+      <span>Rp 18.000</span>
+      <button onclick="orderProduk('Dimsum Mentai')">Order</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Gen-Zum</p>
+</footer>
+
+<!-- JS LANGSUNG -->
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let username = document.getElementById("username").value;
+  let password = document.getElementById("password").value;
+
+  if (username === "" || password === "") {
+    alert("Username dan password harus diisi!");
+  } else {
+    alert("Login berhasil, selamat datang " + username + "!");
+    document.querySelector(".login-section").style.display = "none";
+    document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+function orderProduk(namaProduk) {
+  let jumlah = prompt("Masukkan jumlah beli untuk " + namaProduk);
+
+  if (jumlah === null) return;
+
+  if (jumlah === "" || isNaN(jumlah) || jumlah <= 0) {
+    alert("Jumlah tidak valid!");
+    return;
+  }
+
+  alert("Pesanan berhasil!\nProduk: " + namaProduk + "\nJumlah: " + jumlah);
+}
+</script>
+
+</body>
+</html>
